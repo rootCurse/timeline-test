@@ -1,0 +1,84 @@
+.events-slider {
+  position: relative;
+
+  .event-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 16px;
+    max-width: 320px;
+    min-height: 240px;
+    box-sizing: border-box;
+
+    .event-card-title {
+      color: #3877EE;
+      line-height: 120%;
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .event-card-description {
+      color: #42567A;
+      line-height: 150%;
+      font-size: 20px;
+    }
+  }
+
+  .swiper-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(56, 119, 238, 0.1);
+    color: #3877EE;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 10;
+    border: none;
+
+    &:hover {
+      background: rgba(56, 119, 238, 0.2);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    &:disabled {
+      display: none;
+    }
+
+    &.prev {
+      left: -60px;
+    }
+
+    &.next {
+      right: 10px;
+    }
+
+    &::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .swiper-button.prev {
+      left: -30px;
+    }
+    .swiper-button.next {
+      right: -30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .swiper-button {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+    }
+  }
+}
